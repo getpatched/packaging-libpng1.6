@@ -31,4 +31,6 @@ GetPatched-authored recipe files, patches, tests, and documentation are MIT-lice
 
 ## Build and verification
 
+[Package CI](https://github.com/getpatched/packaging-libpng1.6/actions/workflows/package-ci.yml) builds the targets pinned in each exact commit pushed to `main`, `getpatched/focal`. It runs the configured tests, verifies binary installation through a temporary signed APT repository, and retains build inputs and paired scan evidence. Release verification and publication use the separate Platform workflow.
+
 Use the shared `getpatched/platform` build tooling after this target is wired into its supported target and public-release workflows. A clean build must prove the vulnerable installed baseline, patched installed regressions, normal consumers, package-aware scans against a fixed database, signed repository metadata, anonymous binary installation, and source retrieval on a fresh client. The current candidate is not enabled for production publication.
