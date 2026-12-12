@@ -2,6 +2,10 @@
 
 GetPatched maintains target-specific backports for public distribution source packages. This repository contains the recipe, patch metadata, regression inputs, and license notices; it does not replace the distribution package with an unrelated upstream release.
 
+Package CI tests the target distribution and architecture in Linux containers. The containers share the runner kernel. This recipe has no kernel-specific test matrix. [GetPatched support scope](https://github.com/getpatched/platform/blob/main/docs/project-policies.md#support-scope)
+
+[Package manifest](package-manifest.json) · [Patch metadata](patches/metadata.json)
+
 ## Candidate target
 
 | Field | Value |
