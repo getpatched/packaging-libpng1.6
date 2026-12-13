@@ -27,7 +27,13 @@ Debian and other Ubuntu targets are intentionally absent until current signed so
 
 The CVE-2025-65018 candidate uses the final upstream rearchitecture (`218612d`), not the superseded preliminary depth-rejection patch. It includes the follow-up `e4f7ad4` correction for CVE-2026-22695 because that follow-up fixes an over-read introduced by the final CVE-65018 implementation. It also restores each accumulated Adam7 output row before reading later passes, addressing the pixel corruption reported in upstream issue #853. CVE-2026-22801 is tracked separately through upstream commit `cf155de`.
 
-The recipe contains installed-image probes for CVE-2025-65018, the CVE-2026-22695 padded-stride follow-up, CVE-2026-22801 negative-stride access, and Adam7 pixel preservation. The current valid Adam7 CVE-2025-65018 probe exits cleanly on the exact Focal source baseline and candidate, so it has not reproduced that CVE and cannot support a fix claim. A corrected native ASan probe for CVE-2026-22801 reproduces a heap-buffer-overflow read on the Ubuntu-patched source and exits cleanly with the GetPatched patch; this remains source-level evidence, not an installed-package result. The Adam7 pixel comparison previously exposed corruption from the uncorrected upstream helper, motivating the row-restore correction. No target is verified or published until exact-package baseline reproduction, patched regressions, builds, fixed-database scans, and signed public APT client checks pass.
+### Focal verification hold · 13 December 2026
+
+[Canonical's advisory](https://ubuntu.com/security/CVE-2025-65018) lists the Focal fix for CVE-2025-65018 in `1.6.37-2ubuntu0.1~esm1`. This recipe starts from the earlier public source `1.6.37-2`. The advisory establishes why the fix matters. It cannot verify this backport.
+
+[Platform verification](https://github.com/getpatched/platform/actions/runs/49086076388) stopped at the original installed package. The [independent retry](https://github.com/getpatched/actions/actions/runs/49097696629/job/151028400058) passed two of three baseline expectations. The CVE-2025-65018 check still did not distinguish the original package. This result leaves the issue unresolved. The retry did not verify a candidate.
+
+Keep publication blocked. Require independent, reviewed evidence demonstrating the expected difference on the exact installed Focal amd64 packages. Rerun verification with the full set of checks, including the follow-up regression and Adam7 pixel comparison. A source-only result or a successful ordinary package build cannot satisfy this requirement.
 
 ## Licensing
 
@@ -37,4 +43,4 @@ GetPatched-authored recipe files, patches, tests, and documentation are MIT-lice
 
 [Package CI](https://github.com/getpatched/packaging-libpng1.6/actions/workflows/package-ci.yml) runs on pushes to `main` and `getpatched/focal` and builds the targets pinned at the pushed branch tip. It runs the configured tests, verifies binary installation through a temporary signed APT repository, and retains build inputs and paired scan evidence. Release verification and publication use the separate Platform workflow.
 
-Use the shared `getpatched/platform` build tooling after this target is wired into its supported target and public-release workflows. A clean build must prove the vulnerable installed baseline, patched installed regressions, normal consumers, package-aware scans against a fixed database, signed repository metadata, anonymous binary installation, and source retrieval on a fresh client. The current candidate is not enabled for production publication.
+A clean build must prove the vulnerable installed baseline, patched installed regressions, normal consumers, package-aware scans against a fixed database, signed repository metadata, anonymous binary installation, and source retrieval on a fresh client. The current candidate is not enabled for production publication.
